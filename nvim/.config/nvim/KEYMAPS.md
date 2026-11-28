@@ -143,6 +143,76 @@ Open files are buffers, shown as tabs in the bufferline at the top.
 | `<leader>ghs` / `<leader>ghr` | Stage / reset hunk                  |
 | `<leader>ghp`                 | Preview hunk                        |
 
+### Neogit
+
+Git status screen for staging, committing, branching and syncing.
+
+Typical workflow:
+
+1. Open it with `<leader>gn`.
+2. Move between files with `j` / `k`. Press `<Tab>` on a file to show its changes.
+3. With changes expanded, jump between blocks with `{` / `}`.
+4. Stage with `s` on a file or a block. For single lines, select them with `V`, then press `s`.
+5. To unstage, go to the staged section and press `u`.
+6. Commit with `c c`, write the message, then press `<C-c><C-c>`.
+7. Push with `P u`, or `P p` for a new branch. Close Neogit with `q`.
+
+| Keys          | What                                 |
+| ------------- | ------------------------------------ |
+| `<leader>gn`  | Open Neogit status                   |
+| `j` / `k`     | Move down / up                       |
+| `<Tab>`       | Expand / collapse inline diff        |
+| `{` / `}`     | Previous / next block of changes     |
+| `s` / `u`     | Stage / unstage item or selection    |
+| `<C-s>` / `U` | Stage all / unstage all              |
+| `<CR>`        | Open file (return with `<leader>gn`) |
+| `<C-t>`       | Open file in a new tab page          |
+| `\|`          | Open file in a vertical split        |
+| `<C-r>`       | Refresh                              |
+| `c c`         | Write a commit                       |
+| `<C-c><C-c>`  | Confirm commit message               |
+| `<C-c><C-k>`  | Abort commit                         |
+| `P u` / `p u` | Push to / pull from upstream         |
+| `P p`         | Push to push remote (new branch)     |
+| `f a`         | Fetch all remotes                    |
+| `b b` / `b c` | Switch branch / create and switch    |
+| `l l`         | Log of current branch                |
+| `x`           | **Discard** change (destructive)     |
+| `?` / `q`     | Help / close                         |
+
+### Diffview
+
+Side-by-side diffs, opened from within Neogit.
+
+Typical workflow:
+
+1. In Neogit (`<leader>gn`), press `d u` to see unstaged changes.
+2. Cycle through changed files with `<Tab>` / `<S-Tab>`.
+3. Within a file, jump between changes with `]c` / `[c`.
+4. To stage the whole file, focus the file list with `<leader>e`, select the file and press `-`.
+   Pressing `-` on a staged file unstages it. These keys work only in the file list.
+5. To stage only some blocks or lines, close Diffview and stage them in Neogit.
+6. Close with `<leader>gq` to return to Neogit, then commit with `c c`.
+
+| Keys                   | What                                   |
+| ---------------------- | -------------------------------------- |
+| `d u` (in Neogit)      | Open unstaged changes                  |
+| `d s` (in Neogit)      | Open staged changes                    |
+| `d w` (in Neogit)      | Open worktree changes                  |
+| `d d` (in Neogit)      | Open diff of item under cursor         |
+| `<Tab>` / `<S-Tab>`    | Next / previous file                   |
+| `]c` / `[c`            | Next / previous change                 |
+| `<leader>e`            | Focus file list                        |
+| `<leader>b`            | Show / hide file list                  |
+| `<CR>` (file list)     | Show diff of selected file             |
+| `-` or `s` (file list) | Stage / unstage file                   |
+| `S` / `U` (file list)  | Stage all / unstage all                |
+| `R` (file list)        | Refresh                                |
+| `X` (file list)        | **Restore** file (can discard changes) |
+| `gf`                   | Open the file for editing              |
+| `g?`                   | Help                                   |
+| `<leader>gq`           | Close Diffview                         |
+
 ## Debugging (nvim-dap)
 
 | Keys                          | What                              |

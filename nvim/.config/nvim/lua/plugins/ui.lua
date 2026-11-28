@@ -20,6 +20,9 @@ return {
     },
   },
 
+  -- Keep the top bar visible, even with one buffer (tab page numbers show on the right)
+  { "akinsho/bufferline.nvim", opts = { options = { always_show_bufferline = true } } },
+
   -- Move the windows group from <leader>w to <leader>W (so <leader>w can save)
   {
     "folke/which-key.nvim",
