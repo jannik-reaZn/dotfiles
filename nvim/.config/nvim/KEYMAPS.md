@@ -250,7 +250,7 @@ Workflow: set a breakpoint with `<leader>db`, press `<leader>dc` and pick "Launc
 
 - **Rust**: `<leader>cR` code action grouping (rustaceanvim), `<leader>dr` debug runnables (in Rust buffers; elsewhere it toggles the DAP REPL). Cargo.toml completion via crates.nvim.
 - **TypeScript / Vue**: `<leader>co` organize imports, `<leader>cM` add missing imports, `<leader>cu` remove unused imports. For Vue, both `vue_ls` and `vtsls` should be attached (`:LspInfo`).
-- **Python**: `<leader>cv` select virtualenv (venv-selector). Ruff formats and lints, pyright does types.
+- **Python**: `<leader>cv` select virtualenv (venv-selector). Ruff formats and lints, ty is the language server and does types.
 
 ## Vim tricks worth learning
 
