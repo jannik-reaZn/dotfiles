@@ -57,8 +57,17 @@ install_oh_my_zsh() {
         "$custom/themes/powerlevel10k" powerlevel10k.zsh-theme
     clone_if_missing https://github.com/zsh-users/zsh-autosuggestions \
         "$custom/plugins/zsh-autosuggestions" zsh-autosuggestions.zsh
+    clone_if_missing https://github.com/zsh-users/zsh-syntax-highlighting \
+        "$custom/plugins/zsh-syntax-highlighting" zsh-syntax-highlighting.zsh
     # Fetch the git status daemon now instead of on the first prompt
     "$custom/themes/powerlevel10k/gitstatus/install"
+}
+
+# Slim images only ship C.UTF-8, but .zshrc wants en_US.UTF-8 (without UTF-8 the icons show as "?")
+generate_locale() {
+    locale -a | grep -qix 'en_US\.utf-\?8' && return
+    $SUDO sed -i 's/^# *\(en_US.UTF-8 UTF-8\)/\1/' /etc/locale.gen
+    $SUDO locale-gen en_US.UTF-8 >/dev/null
 }
 
 # Stow refuses to overwrite existing files (images often ship a ~/.zshrc), so move them away first
@@ -99,6 +108,7 @@ need() { command -v "$1" >/dev/null || APT_PACKAGES+=("$2"); }
 need git git
 need curl curl
 need zsh zsh
+need locale-gen locales
 need stow stow
 need tmux tmux
 need rg ripgrep
@@ -113,6 +123,7 @@ command -v fd >/dev/null || $SUDO ln -s "$(command -v fdfind)" /usr/local/bin/fd
 command -v nvim >/dev/null || install_neovim
 command -v lazygit >/dev/null || install_lazygit
 
+generate_locale
 install_oh_my_zsh
 backup_conflicts
 

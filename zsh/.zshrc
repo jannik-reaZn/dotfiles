@@ -1,3 +1,8 @@
+# UTF-8 locale, needed for the prompt and tmux icons. Containers often lack en_US.UTF-8
+# (install.sh generates it); C.UTF-8 is the fallback. Must be set before the theme loads.
+export LANG=en_US.UTF-8
+locale -a 2>/dev/null | grep -qix 'en_US\.utf-\?8' || export LANG=C.UTF-8
+
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
 # Initialization code that may require console input (password prompts, [y/n]
 # confirmations, etc.) must go above this block; everything else may go below.
@@ -80,15 +85,16 @@ ZSH_THEME="powerlevel10k/powerlevel10k"
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(git zsh-autosuggestions)
+# Has to be loaded last
+[[ -d $ZSH/custom/plugins/zsh-syntax-highlighting ]] && plugins+=(zsh-syntax-highlighting)
+# The default suggestion color (fg=8) is nearly invisible on many terminal themes
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=244'
 
 source $ZSH/oh-my-zsh.sh
 
 # User configuration
 
 # export MANPATH="/usr/local/man:$MANPATH"
-
-# You may need to manually set your language environment
-export LANG=en_US.UTF-8
 
 # Preferred editor for local and remote sessions
 # if [[ -n $SSH_CONNECTION ]]; then
