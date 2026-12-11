@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Idempotent installer for dev containers (used by the VS Code "dotfiles.installCommand").
-# Installs missing tools (stow, tmux, neovim, lazygit and their helpers), links the configs with stow
-# and installs the tmux plugins.
+# Installs missing tools (zsh, stow, tmux, neovim, lazygit and their helpers), sets up Oh My Zsh with
+# Powerlevel10k, links the configs with stow, installs the tmux plugins and makes zsh the login shell.
 set -euo pipefail
 cd "$(dirname "$0")"
 
-PACKAGES=(nvim tmux)
+PACKAGES=(nvim tmux zsh lazygit)
 
 SUDO=""
 [ "$(id -u)" -ne 0 ] && SUDO="sudo"
@@ -42,6 +42,49 @@ install_lazygit() {
         | $SUDO tar -xz -C /usr/local/bin lazygit
 }
 
+# Clones a repo unless the given file from it is already there
+clone_if_missing() {
+    local url="$1" dir="$2" marker="$3"
+    [ -f "$dir/$marker" ] || git clone -q --depth=1 "$url" "$dir"
+}
+
+install_oh_my_zsh() {
+    local omz="$HOME/.oh-my-zsh"
+    local custom="$omz/custom"
+    # Cloned directly: the official installer would write its own ~/.zshrc
+    clone_if_missing https://github.com/ohmyzsh/ohmyzsh "$omz" oh-my-zsh.sh
+    clone_if_missing https://github.com/romkatv/powerlevel10k \
+        "$custom/themes/powerlevel10k" powerlevel10k.zsh-theme
+    clone_if_missing https://github.com/zsh-users/zsh-autosuggestions \
+        "$custom/plugins/zsh-autosuggestions" zsh-autosuggestions.zsh
+    # Fetch the git status daemon now instead of on the first prompt
+    "$custom/themes/powerlevel10k/gitstatus/install"
+}
+
+# Stow refuses to overwrite existing files (images often ship a ~/.zshrc), so move them away first
+backup_conflicts() {
+    local backup file target
+    backup="$HOME/dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
+    while IFS= read -r file; do
+        target="$HOME/${file#*/}"
+        # -ef: the target already is the repo file, e.g. linked by an earlier run
+        if { [ -e "$target" ] || [ -L "$target" ]; } && [ ! "$target" -ef "$file" ]; then
+            mkdir -p "$backup/$(dirname "${file#*/}")"
+            mv "$target" "$backup/${file#*/}"
+            echo "Moved existing $target to $backup/${file#*/}"
+        fi
+    done < <(git ls-files -- "${PACKAGES[@]}")
+}
+
+set_login_shell() {
+    local user zsh_path
+    user="$(id -un)"
+    zsh_path="$(command -v zsh)"
+    [ "$(getent passwd "$user" | cut -d: -f7)" = "$zsh_path" ] && return
+    $SUDO chsh -s "$zsh_path" "$user" \
+        || echo "Could not change the login shell, run: chsh -s $zsh_path" >&2
+}
+
 install_tmux_plugins() {
     local tpm_dir="$HOME/.config/tmux/plugins/tpm"
     # Check for the executable, not the folder, so an empty folder doesn't count as installed
@@ -55,6 +98,7 @@ APT_PACKAGES=()
 need() { command -v "$1" >/dev/null || APT_PACKAGES+=("$2"); }
 need git git
 need curl curl
+need zsh zsh
 need stow stow
 need tmux tmux
 need rg ripgrep
@@ -69,8 +113,13 @@ command -v fd >/dev/null || $SUDO ln -s "$(command -v fdfind)" /usr/local/bin/fd
 command -v nvim >/dev/null || install_neovim
 command -v lazygit >/dev/null || install_lazygit
 
+install_oh_my_zsh
+backup_conflicts
+
 # -R re-stows, so running this script multiple times is safe
-stow -R "${PACKAGES[@]}"
+stow -t "$HOME" -R "${PACKAGES[@]}"
 
 # Needs the linked tmux.conf, so this runs after stow
 install_tmux_plugins
+
+set_login_shell

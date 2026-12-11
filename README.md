@@ -26,7 +26,21 @@ Cheat sheets: `nvim/.config/nvim/KEYMAPS.md`, `tmux/.config/tmux/KEYMAPS.md`.
   contains the lines that load them, each guarded, so a missing tool prints no error.
 - Machine-specific zsh settings go in `~/.zshrc.local` (loaded if present, ignored by git).
 
-## Setup on a new machine
+## Automatic setup (Debian/Ubuntu, dev containers)
+
+```sh
+~/dotfiles/install.sh
+```
+
+Installs the following tools and links them with stow.
+
+- Oh My Zsh
+- Powerlevel10k
+- zsh-autosuggestions
+
+Installs the tmux plugins and makes zsh the login shell. Existing files in the way are moved to `~/dotfiles-backup/`. Safe to run again.
+
+## Manual setup on a new machine
 
 ### 1. Prerequisites
 
@@ -80,8 +94,8 @@ Preview, then apply:
 
 ```sh
 cd ~/dotfiles
-stow -nv nvim tmux zsh
-stow nvim tmux zsh
+stow -nv nvim tmux zsh lazygit
+stow nvim tmux zsh lazygit
 ```
 
 ### 6. First start
