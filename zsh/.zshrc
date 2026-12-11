@@ -1,3 +1,8 @@
+# `podman exec -it` does not forward the host terminal's TERM and COLORTERM, so the container
+# falls back to plain "xterm" (8 colors) and the prompt loses its colors.
+[[ -z $TERM || $TERM == (dumb|xterm|linux) ]] && export TERM=xterm-256color
+[[ -z $COLORTERM && $TERM == (xterm|tmux|screen)-256color ]] && export COLORTERM=truecolor
+
 # UTF-8 locale, needed for the prompt and tmux icons. Containers often lack en_US.UTF-8
 # (install.sh generates it); C.UTF-8 is the fallback. Must be set before the theme loads.
 export LANG=en_US.UTF-8
