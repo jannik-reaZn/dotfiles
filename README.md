@@ -1,6 +1,6 @@
 # dotfiles
 
-Neovim (LazyVim), tmux and zsh (Oh My Zsh + Powerlevel10k) configuration, managed with
+Neovim (LazyVim), tmux, zsh (Oh My Zsh + Powerlevel10k) and OpenCode configuration, managed with
 [GNU Stow](https://www.gnu.org/software/stow/). The real files live in this repo and are
 symlinked into the home directory.
 
@@ -13,6 +13,7 @@ nvim/.config/nvim/   -> ~/.config/nvim
 tmux/.config/tmux/   -> ~/.config/tmux
 zsh/.zshrc           -> ~/.zshrc
 zsh/.p10k.zsh        -> ~/.p10k.zsh
+opencode/.config/opencode/ -> ~/.config/opencode
 ```
 
 Cheat sheets: `nvim/.config/nvim/KEYMAPS.md`, `tmux/.config/tmux/KEYMAPS.md`.
@@ -37,6 +38,7 @@ Installs the following tools and links them with stow.
 - Oh My Zsh
 - Powerlevel10k
 - zsh-autosuggestions
+- OpenCode (v2)
 
 Installs the tmux plugins and makes zsh the login shell. Existing files in the way are moved to `~/dotfiles-backup/`. Safe to run again.
 
@@ -77,6 +79,12 @@ git clone https://github.com/zsh-users/zsh-syntax-highlighting \
   ~/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting
 ```
 
+OpenCode (`.zshrc` already puts it on the PATH):
+
+```sh
+curl -fsSL https://opencode.ai/v2/install | bash -s -- --no-modify-path
+```
+
 ### 4. Clone this repo
 
 ```sh
@@ -90,15 +98,15 @@ Stow refuses to overwrite existing files. Move away anything that is already the
 ```sh
 mkdir -p ~/old-config
 mv ~/.zshrc ~/.p10k.zsh ~/old-config/ 2>/dev/null
-mv ~/.config/nvim ~/.config/tmux ~/old-config/ 2>/dev/null
+mv ~/.config/nvim ~/.config/tmux ~/.config/opencode ~/old-config/ 2>/dev/null
 ```
 
 Preview, then apply:
 
 ```sh
 cd ~/dotfiles
-stow -nv nvim tmux zsh lazygit
-stow nvim tmux zsh lazygit
+stow -nv nvim tmux zsh lazygit opencode
+stow nvim tmux zsh lazygit opencode
 ```
 
 ### 6. First start
