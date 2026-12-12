@@ -238,6 +238,23 @@ Typical workflow:
 
 Workflow: set a breakpoint with `<leader>db`, press `<leader>dc` and pick "Launch file" (Python uses debugpy, installed via Mason). The UI opens automatically. `<leader>dP` is also the prefix for `dPt`/`dPc`, so which-key waits briefly before pausing.
 
+## Testing (neotest)
+
+| Keys         | What                            |
+| ------------ | ------------------------------- |
+| `<leader>tr` | Run the test under the cursor   |
+| `<leader>td` | Debug the test under the cursor |
+| `<leader>tt` | Run all tests in the file       |
+| `<leader>tT` | Run all test files              |
+| `<leader>tl` | Run the last test again         |
+| `<leader>tS` | Stop the run                    |
+| `<leader>to` | Show test output                |
+| `<leader>tO` | Toggle output panel             |
+| `<leader>ts` | Toggle test summary             |
+| `<leader>tw` | Watch file, rerun on changes    |
+
+Works for Rust (rustaceanvim), Python (neotest-python) and TypeScript / Vue (Vitest). The test runner must be installed in the project.
+
 ## Terminal
 
 | Keys                  | What                     |

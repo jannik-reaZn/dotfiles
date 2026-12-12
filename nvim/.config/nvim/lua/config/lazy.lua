@@ -29,6 +29,8 @@ require("lazy").setup({
     { import = "lazyvim.plugins.extras.formatting.prettier" },
     -- debugging (nvim-dap, dap-ui, virtual text, mason-nvim-dap)
     { import = "lazyvim.plugins.extras.dap.core" },
+    -- testing (neotest); the python and rust extras bring their own adapters
+    { import = "lazyvim.plugins.extras.test.core" },
     -- import/override with your plugins
     { import = "plugins" },
   },
