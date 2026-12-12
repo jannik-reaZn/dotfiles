@@ -149,5 +149,8 @@ unset __conda_setup
 # Vite+ bin (https://viteplus.dev)
 [ -f "$HOME/.config/vite-plus/env" ] && . "$HOME/.config/vite-plus/env"
 
+# OpenCode
+[ -d "$HOME/.opencode/bin" ] && export PATH="$HOME/.opencode/bin:$PATH"
+
 # Machine-specific settings (untracked, see .gitignore)
 [ -f ~/.zshrc.local ] && source ~/.zshrc.local

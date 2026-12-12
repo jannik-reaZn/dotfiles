@@ -5,7 +5,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-PACKAGES=(nvim tmux zsh lazygit)
+PACKAGES=(nvim tmux zsh lazygit opencode)
 
 SUDO=""
 [ "$(id -u)" -ne 0 ] && SUDO="sudo"
@@ -40,6 +40,12 @@ install_lazygit() {
     version="${tag##*/v}"
     curl -fsSL "https://github.com/jesseduffield/lazygit/releases/download/v${version}/lazygit_${version}_Linux_${arch}.tar.gz" \
         | $SUDO tar -xz -C /usr/local/bin lazygit
+}
+
+# --no-modify-path: .zshrc already adds ~/.opencode/bin, the installer would append a second line
+install_opencode() {
+    [ -x "$HOME/.opencode/bin/opencode" ] \
+        || curl -fsSL https://opencode.ai/v2/install | bash -s -- --no-modify-path
 }
 
 # Clones a repo unless the given file from it is already there
@@ -122,10 +128,13 @@ command -v fd >/dev/null || $SUDO ln -s "$(command -v fdfind)" /usr/local/bin/fd
 
 command -v nvim >/dev/null || install_neovim
 command -v lazygit >/dev/null || install_lazygit
+install_opencode
 
 generate_locale
 install_oh_my_zsh
 backup_conflicts
+
+mkdir -p "$HOME/.config"
 
 # -R re-stows, so running this script multiple times is safe
 stow -t "$HOME" -R "${PACKAGES[@]}"
