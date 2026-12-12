@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Neovim &amp; tmux cheat sheet</title>
+<style>
+@page { size: A4 landscape; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { background: #0f1017; color: #c0caf5; font-family: "Inter", "Segoe UI", system-ui, sans-serif; }
+.page { width: 297mm; height: 210mm; margin: 0 auto; padding: 6mm; overflow: hidden; background: #16161e; break-after: page; display: flex; flex-direction: column; gap: 3mm; }
+.page:last-child { break-after: auto; }
+.nvim { --accent: #9ece6a; }
+.tmux { --accent: #7aa2f7; }
+@media screen { .page { margin: 16px auto; border-radius: 10px; } }
+header { display: flex; align-items: baseline; gap: 4mm; border-bottom: 2px solid var(--accent); padding-bottom: 2mm; }
+h1 { color: var(--accent); font-size: 20pt; letter-spacing: -.5px; }
+header p { font-size: 8.5pt; color: #a9b1d6; }
+.legend { margin-left: auto; display: flex; gap: 2mm; }
+.chip { font-size: 7pt; padding: .6mm 2mm; border-radius: 99px; border: 1px solid; }
+.chip.custom { color: #e0af68; }
+.chip.danger { color: #f7768e; }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3mm; flex: 1; min-height: 0; }
+.col { display: flex; flex-direction: column; gap: 2.5mm; }
+.card { background: #1f2335; border: 1px solid #292e42; border-top: 2px solid var(--accent); border-radius: 2mm; padding: 1.6mm 2mm; }
+h2 { color: var(--accent); font-size: 8.8pt; text-transform: uppercase; letter-spacing: .8px; margin-bottom: .8mm; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 1.5mm; min-height: 6.1mm; font-size: 8.4pt; border-radius: 1mm; }
+.k { display: flex; align-items: center; gap: .5mm; white-space: nowrap; }
+.d { text-align: right; line-height: 1.15; }
+kbd { font-family: "FiraCode Nerd Font", "JetBrains Mono", "Cascadia Mono", Consolas, monospace; font-size: 7.6pt; line-height: 1.25; background: #2f354f; color: #e6e9f5; border: 1px solid #414868; border-bottom-width: 2px; border-radius: .9mm; padding: 0 .9mm; white-space: nowrap; }
+kbd.lead { color: var(--accent); border-color: var(--accent); }
+i { font-style: normal; color: #565f89; }
+.custom kbd { background: #3b3226; border-color: #e0af68; color: #e0af68; }
+.custom .d { color: #e0af68; }
+.danger kbd { background: #3b2431; border-color: #f7768e; color: #f7768e; }
+.danger .d { color: #f7768e; }
+.note { font-size: 6.8pt; color: #9aa5ce; border-top: 1px solid #292e42; margin-top: 1mm; padding-top: 1mm; line-height: 1.35; }
+code { font-family: "Cascadia Mono", Consolas, monospace; }
+.tmux .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4mm; }
+.tmux .row { font-size: 10.5pt; min-height: 8mm; }
+.tmux kbd { font-size: 9.2pt; padding: .3mm 1.2mm; }
+.tmux h2 { font-size: 10pt; }
+.tmux .card { padding: 2.2mm 3mm; }
+.tmux .note { font-size: 9pt; }
+</style>
+</head>
+<body>
+<main class="page nvim">
+<header><h1>Neovim</h1><p>LazyVim &middot; <kbd class='lead'>Space</kbd> is the leader key: press it and wait to see every follow-up</p><div class="legend"><span class="chip custom">custom binding</span><span class="chip danger">destructive</span></div></header>
+<div class="grid">
+  <div class="col">
+    <section class="card">
+      <h2>Essentials</h2>
+      <div class="row custom"><span class="k"><kbd>jj</kbd></span><span class="d">Escape (insert mode)</span></div>
+      <div class="row custom"><span class="k"><kbd class="lead">Space</kbd><kbd>w</kbd></span><span class="d">Save file</span></div>
+      <div class="row custom"><span class="k"><kbd>Ctrl+w</kbd></span><span class="d">Close buffer</span></div>
+      <div class="row custom"><span class="k"><kbd>Ctrl+p</kbd></span><span class="d">Find files</span></div>
+      <div class="row custom"><span class="k"><kbd>Ctrl+b</kbd><i>/</i><kbd class="lead">Space</kbd><kbd>e</kbd></span><span class="d">File explorer (right)</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Space</kbd><kbd>qq</kbd></span><span class="d">Quit all</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Space</kbd><kbd>sk</kbd></span><span class="d">Search all keymaps</span></div>
+    </section>
+    <section class="card">
+      <h2>Files &amp; search</h2>
+      <div class="row "><span class="k"><kbd class="lead">Space</kbd><kbd class="lead">Space</kbd></span><span class="d">Find files</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Space</kbd><kbd>fr</kbd></span><span class="d">Recent files</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Space</kbd><kbd>/</kbd></span><span class="d">Grep in project</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Space</kbd><kbd>sw</kbd></span><span class="d">Grep word under cursor</span></div>
+      <div class="row "><span class="k"><kbd>a</kbd><i>/</i><kbd>d</kbd><i>/</i><kbd>r</kbd></span><span class="d">Explorer: add, delete, rename</span></div>
+      <div class="row "><span class="k"><kbd>c</kbd><i>/</i><kbd>m</kbd><i>/</i><kbd>?</kbd></span><span class="d">Explorer: copy, move, help</span></div>
+    </section>
+    <section class="card">
+      <h2>Buffers</h2>
+      <div class="row "><span class="k"><kbd>Shift+h</kbd><i>/</i><kbd>Shift+l</kbd></span><span class="d">Previous / next</span></div>
+      <div class="row custom"><span class="k"><kbd>Shift+Tab</kbd></span><span class="d">Previous</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Space</kbd><kbd>,</kbd></span><span class="d">Buffer picker</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Space</kbd><kbd>bo</kbd></span><span class="d">Close all others</span></div>
+      <div class="row custom"><span class="k"><kbd class="lead">Space</kbd><kbd>ba</kbd></span><span class="d">Close all</span></div>
+    </section>
+  </div>
+  <div class="col">
+    <section class="card">
+      <h2>Code / LSP</h2>
+      <div class="row "><span class="k"><kbd>gd</kbd><i>/</i><kbd>gr</kbd></span><span class="d">Definition / references</span></div>
+      <div class="row "><span class="k"><kbd>gI</kbd><i>/</i><kbd>gy</kbd></span><span class="d">Implementation / type</span></div>
+      <div class="row "><span class="k"><kbd>K</kbd><i>/</i><kbd>gK</kbd></span><span class="d">Hover docs / signature</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Space</kbd><kbd>ca</kbd></span><span class="d">Code action</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Space</kbd><kbd>cr</kbd></span><span class="d">Rename symbol</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Space</kbd><kbd>cf</kbd></span><span class="d">Format file</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Space</kbd><kbd>cd</kbd></span><span class="d">Line diagnostics</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Space</kbd><kbd>ss</kbd></span><span class="d">Symbols in file</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Space</kbd><kbd>xx</kbd></span><span class="d">Diagnostics list</span></div>
+      <div class="row "><span class="k"><kbd>]d</kbd><i>/</i><kbd>[d</kbd></span><span class="d">Next / prev diagnostic</span></div>
+      <div class="row "><span class="k"><kbd>Ctrl+o</kbd><i>/</i><kbd>Ctrl+i</kbd></span><span class="d">Jump back / forward</span></div>
+    </section>
+    <section class="card">
+      <h2>Completion</h2>
+      <div class="row "><span class="k"><kbd>Ctrl+Space</kbd></span><span class="d">Open completion / docs</span></div>
+      <div class="row "><span class="k"><kbd>Ctrl+n</kbd><i>/</i><kbd>Ctrl+p</kbd></span><span class="d">Next / previous item</span></div>
+      <div class="row "><span class="k"><kbd>Enter</kbd><i>/</i><kbd>Ctrl+y</kbd></span><span class="d">Accept</span></div>
+      <div class="row "><span class="k"><kbd>Ctrl+e</kbd></span><span class="d">Close</span></div>
+    </section>
+    <section class="card">
+      <h2>Windows &amp; terminal</h2>
+      <div class="row custom"><span class="k"><kbd>Ctrl+h/j/k/l</kbd></span><span class="d">Move: splits + tmux panes</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Space</kbd><kbd>-</kbd><i>/</i><kbd class="lead">Space</kbd><kbd>|</kbd></span><span class="d">Split below / right</span></div>
+      <div class="row custom"><span class="k"><kbd class="lead">Space</kbd><kbd>W</kbd><kbd>d</kbd></span><span class="d">Close window</span></div>
+      <div class="row custom"><span class="k"><kbd class="lead">Space</kbd><kbd>W</kbd><kbd>m</kbd></span><span class="d">Zoom window</span></div>
+      <div class="row "><span class="k"><kbd>Ctrl+arrows</kbd></span><span class="d">Resize window</span></div>
+      <div class="row "><span class="k"><kbd>Ctrl+/</kbd></span><span class="d">Toggle floating terminal</span></div>
+      <div class="row "><span class="k"><kbd>gt</kbd><i>/</i><kbd>gT</kbd></span><span class="d">Next / previous tab page</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Space</kbd><kbd>Tab</kbd><kbd>d</kbd></span><span class="d">Close tab page</span></div>
+    </section>
+  </div>
+  <div class="col">
+    <section class="card">
+      <h2>Editing</h2>
+      <div class="row "><span class="k"><kbd>Alt+j</kbd><i>/</i><kbd>Alt+k</kbd></span><span class="d">Move line down / up</span></div>
+      <div class="row custom"><span class="k"><kbd>Shift+j</kbd><i>/</i><kbd>Shift+k</kbd></span><span class="d">Move selection (visual)</span></div>
+      <div class="row "><span class="k"><kbd>gcc</kbd><i>/</i><kbd>gc</kbd></span><span class="d">Toggle comment</span></div>
+      <div class="row "><span class="k"><kbd>gsa</kbd><i>/</i><kbd>gsd</kbd><i>/</i><kbd>gsr</kbd></span><span class="d">Surround add/del/replace</span></div>
+      <div class="row "><span class="k"><kbd>s</kbd><kbd>+</kbd><kbd>2</kbd><kbd>chars</kbd></span><span class="d">Flash: jump anywhere</span></div>
+      <div class="row "><span class="k"><kbd>u</kbd><i>/</i><kbd>Ctrl+r</kbd></span><span class="d">Undo / redo</span></div>
+    </section>
+    <section class="card">
+      <h2>Vim tricks</h2>
+      <div class="row "><span class="k"><kbd>ciw</kbd><i>/</i><kbd>ci&quot;</kbd></span><span class="d">Change word / in quotes</span></div>
+      <div class="row "><span class="k"><kbd>dap</kbd></span><span class="d">Delete paragraph</span></div>
+      <div class="row "><span class="k"><kbd>vi{</kbd></span><span class="d">Select inside braces</span></div>
+      <div class="row "><span class="k"><kbd>%</kbd></span><span class="d">Matching bracket</span></div>
+      <div class="row "><span class="k"><kbd>*</kbd></span><span class="d">Search word at cursor</span></div>
+      <div class="row "><span class="k"><kbd>.</kbd></span><span class="d">Repeat last change</span></div>
+      <div class="row "><span class="k"><kbd>zz</kbd></span><span class="d">Center cursor line</span></div>
+      <div class="row "><span class="k"><kbd>gg</kbd><i>/</i><kbd>G</kbd></span><span class="d">Top / bottom</span></div>
+      <div class="row "><span class="k"><kbd>qa</kbd><kbd>q</kbd><i>/</i><kbd>@a</kbd></span><span class="d">Record / replay macro</span></div>
+      <div class="row "><span class="k"><kbd>:%s/old/new/gc</kbd></span><span class="d">Replace with confirm</span></div>
+    </section>
+    <section class="card">
+      <h2>Debugging</h2>
+      <div class="row "><span class="k"><kbd class="lead">Space</kbd><kbd>db</kbd><i>/</i><kbd class="lead">Space</kbd><kbd>dB</kbd></span><span class="d">Breakpoint / conditional</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Space</kbd><kbd>dc</kbd></span><span class="d">Start / continue</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Space</kbd><kbd>dO</kbd></span><span class="d">Step over</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Space</kbd><kbd>di</kbd><i>/</i><kbd class="lead">Space</kbd><kbd>do</kbd></span><span class="d">Step into / out</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Space</kbd><kbd>du</kbd></span><span class="d">Toggle debug UI</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Space</kbd><kbd>dt</kbd></span><span class="d">Terminate</span></div>
+    </section>
+  </div>
+  <div class="col">
+    <section class="card">
+      <h2>Git</h2>
+      <div class="row "><span class="k"><kbd class="lead">Space</kbd><kbd>gg</kbd></span><span class="d">Lazygit</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Space</kbd><kbd>gb</kbd></span><span class="d">Blame line</span></div>
+      <div class="row "><span class="k"><kbd>]h</kbd><i>/</i><kbd>[h</kbd></span><span class="d">Next / prev hunk</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Space</kbd><kbd>ghs</kbd><i>/</i><kbd class="lead">Space</kbd><kbd>ghr</kbd></span><span class="d">Stage / reset hunk</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Space</kbd><kbd>ghp</kbd></span><span class="d">Preview hunk</span></div>
+    </section>
+    <section class="card">
+      <h2>Neogit</h2>
+      <div class="row "><span class="k"><kbd class="lead">Space</kbd><kbd>gn</kbd></span><span class="d">Open status</span></div>
+      <div class="row "><span class="k"><kbd>Tab</kbd></span><span class="d">Expand inline diff</span></div>
+      <div class="row "><span class="k"><kbd>s</kbd><i>/</i><kbd>u</kbd></span><span class="d">Stage / unstage</span></div>
+      <div class="row "><span class="k"><kbd>c</kbd><kbd>c</kbd></span><span class="d">Write commit</span></div>
+      <div class="row "><span class="k"><kbd>Ctrl+c</kbd><kbd>Ctrl+c</kbd></span><span class="d">Confirm message</span></div>
+      <div class="row "><span class="k"><kbd>P</kbd><kbd>u</kbd><i>/</i><kbd>p</kbd><kbd>u</kbd></span><span class="d">Push / pull</span></div>
+      <div class="row "><span class="k"><kbd>P</kbd><kbd>p</kbd></span><span class="d">Push new branch</span></div>
+      <div class="row "><span class="k"><kbd>b</kbd><kbd>b</kbd><i>/</i><kbd>b</kbd><kbd>c</kbd></span><span class="d">Switch / create branch</span></div>
+      <div class="row "><span class="k"><kbd>l</kbd><kbd>l</kbd></span><span class="d">Log</span></div>
+      <div class="row danger"><span class="k"><kbd>x</kbd></span><span class="d">Discard change</span></div>
+      <div class="row "><span class="k"><kbd>q</kbd><i>/</i><kbd>?</kbd></span><span class="d">Close / help</span></div>
+      <div class="row "><span class="k"><kbd>Ctrl+r</kbd></span><span class="d">Refresh</span></div>
+    </section>
+    <section class="card">
+      <h2>Diffview</h2>
+      <div class="row "><span class="k"><kbd>d</kbd><kbd>u</kbd><i>/</i><kbd>d</kbd><kbd>s</kbd></span><span class="d">Unstaged / staged (Neogit)</span></div>
+      <div class="row "><span class="k"><kbd>Tab</kbd><i>/</i><kbd>Shift+Tab</kbd></span><span class="d">Next / previous file</span></div>
+      <div class="row "><span class="k"><kbd>]c</kbd><i>/</i><kbd>[c</kbd></span><span class="d">Next / previous change</span></div>
+      <div class="row "><span class="k"><kbd>-</kbd></span><span class="d">Stage file (file list)</span></div>
+      <div class="row danger"><span class="k"><kbd>X</kbd></span><span class="d">Restore file</span></div>
+      <div class="row custom"><span class="k"><kbd class="lead">Space</kbd><kbd>gq</kbd></span><span class="d">Close</span></div>
+    </section>
+  </div>
+</div>
+</main>
+<main class="page tmux">
+<header><h1>tmux</h1><p><kbd class='lead'>Prefix</kbd> = <kbd>Ctrl+s</kbd> &middot; press it, release, then the next key</p><div class="legend"><span class="chip custom">custom binding</span><span class="chip danger">destructive</span></div></header>
+<div class="grid">
+  <div class="col">
+    <section class="card">
+      <h2>Sessions: from the shell</h2>
+      <div class="row "><span class="k"><kbd>tmux</kbd></span><span class="d">New session</span></div>
+      <div class="row "><span class="k"><kbd>tmux</kbd><kbd>new</kbd><kbd>-s</kbd><kbd>work</kbd></span><span class="d">New named session</span></div>
+      <div class="row "><span class="k"><kbd>tmux</kbd><kbd>new</kbd><kbd>-As</kbd><kbd>work</kbd></span><span class="d">Attach or create</span></div>
+      <div class="row "><span class="k"><kbd>tmux</kbd><kbd>ls</kbd></span><span class="d">List sessions</span></div>
+      <div class="row "><span class="k"><kbd>tmux</kbd><kbd>a</kbd><kbd>-t</kbd><kbd>work</kbd></span><span class="d">Reattach</span></div>
+      <div class="row danger"><span class="k"><kbd>tmux</kbd><kbd>kill-session</kbd><kbd>-t</kbd><kbd>work</kbd></span><span class="d">End a session</span></div>
+      <div class="row danger"><span class="k"><kbd>tmux</kbd><kbd>kill-session</kbd><kbd>-a</kbd></span><span class="d">End all others</span></div>
+    </section>
+    <section class="card">
+      <h2>Sessions: inside tmux</h2>
+      <div class="row "><span class="k"><kbd class="lead">Prefix</kbd><kbd>d</kbd></span><span class="d">Detach (keeps running)</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Prefix</kbd><kbd>s</kbd></span><span class="d">Switch session</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Prefix</kbd><kbd>$</kbd></span><span class="d">Rename session</span></div>
+    </section>
+    <section class="card">
+      <h2>Windows</h2>
+      <div class="row "><span class="k"><kbd class="lead">Prefix</kbd><kbd>c</kbd></span><span class="d">New window</span></div>
+      <div class="row custom"><span class="k"><kbd class="lead">Prefix</kbd><kbd>1…9</kbd></span><span class="d">Go to window</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Prefix</kbd><kbd>n</kbd><i>/</i><kbd class="lead">Prefix</kbd><kbd>p</kbd></span><span class="d">Next / previous</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Prefix</kbd><kbd>w</kbd></span><span class="d">Pick from list</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Prefix</kbd><kbd>,</kbd></span><span class="d">Rename window</span></div>
+      <div class="row danger"><span class="k"><kbd class="lead">Prefix</kbd><kbd>&amp;</kbd></span><span class="d">Close window</span></div>
+    </section>
+  </div>
+  <div class="col">
+    <section class="card">
+      <h2>Panes</h2>
+      <div class="row "><span class="k"><kbd class="lead">Prefix</kbd><kbd>%</kbd></span><span class="d">Split left / right</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Prefix</kbd><kbd>&quot;</kbd></span><span class="d">Split top / bottom</span></div>
+      <div class="row custom"><span class="k"><kbd>Ctrl+h/j/k/l</kbd></span><span class="d">Move (no prefix)</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Prefix</kbd><kbd>arrows</kbd></span><span class="d">Move to pane</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Prefix</kbd><kbd>o</kbd></span><span class="d">Next pane</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Prefix</kbd><kbd>z</kbd></span><span class="d">Zoom / restore</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Prefix</kbd><kbd>{</kbd><i>/</i><kbd class="lead">Prefix</kbd><kbd>}</kbd></span><span class="d">Swap previous / next</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Prefix</kbd><kbd>Ctrl+arrows</kbd></span><span class="d">Resize by 1 cell</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Prefix</kbd><kbd>Alt+arrows</kbd></span><span class="d">Resize by 5 cells</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Prefix</kbd><kbd class="lead">Space</kbd></span><span class="d">Cycle layouts</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Prefix</kbd><kbd>q</kbd></span><span class="d">Show pane numbers</span></div>
+      <div class="row danger"><span class="k"><kbd class="lead">Prefix</kbd><kbd>x</kbd></span><span class="d">Close pane</span></div>
+    </section>
+  </div>
+  <div class="col">
+    <section class="card">
+      <h2>Scroll &amp; copy</h2>
+      <div class="row "><span class="k"><kbd>Mouse</kbd><kbd>wheel</kbd></span><span class="d">Scroll history</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Prefix</kbd><kbd>[</kbd></span><span class="d">Scroll mode</span></div>
+      <div class="row "><span class="k"><kbd>Ctrl+s</kbd></span><span class="d">Search (in scroll mode)</span></div>
+      <div class="row "><span class="k"><kbd>n</kbd></span><span class="d">Next match</span></div>
+      <div class="row "><span class="k"><kbd>q</kbd></span><span class="d">Leave scroll mode</span></div>
+      <div class="row "><span class="k"><kbd>Shift+drag</kbd></span><span class="d">Select for terminal copy</span></div>
+    </section>
+    <section class="card">
+      <h2>Config &amp; help</h2>
+      <div class="row custom"><span class="k"><kbd class="lead">Prefix</kbd><kbd>r</kbd></span><span class="d">Reload config</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Prefix</kbd><kbd>I</kbd><i>/</i><kbd class="lead">Prefix</kbd><kbd>U</kbd></span><span class="d">Install / update plugins</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Prefix</kbd><kbd>?</kbd></span><span class="d">List all keybindings</span></div>
+      <p class="note">Config: <code>~/.config/tmux/tmux.conf</code></p>
+    </section>
+    <section class="card">
+      <h2>Good to know</h2>
+      <div class="row custom"><span class="k"><kbd>Ctrl+s</kbd><kbd>Ctrl+s</kbd></span><span class="d">Send a real Ctrl+s</span></div>
+      <div class="row custom"><span class="k"><kbd class="lead">Prefix</kbd><kbd>Ctrl+l</kbd></span><span class="d">Clear shell screen</span></div>
+      <div class="row custom"><span class="k"><kbd>Mouse</kbd></span><span class="d">Click focus, drag resize</span></div>
+      <p class="note">Closing the terminal does <b>not</b> kill the session. Put a dev server in its own window, then detach.</p>
+    </section>
+  </div>
+</div>
+</main>
+</body>
+</html>
