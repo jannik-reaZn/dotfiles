@@ -25,7 +25,10 @@ Cheat sheets: `nvim/.config/nvim/KEYMAPS.md`, `tmux/.config/tmux/KEYMAPS.md`.
 - `~/.oh-my-zsh` and its theme and plugin clones (reinstalled, see below)
 - The tools themselves: nvm, miniforge (conda), cargo/rust, node, and so on. `.zshrc` only
   contains the lines that load them, each guarded, so a missing tool prints no error.
-- Machine-specific zsh settings go in `~/.zshrc.local` (loaded if present, ignored by git).
+- `~/.config/opencode/service.json`: the password of OpenCode's background service. OpenCode creates
+  it on each machine; it is a secret, so it is in `.gitignore`.
+- Machine-specific zsh settings go in `~/.zshrc.local` (loaded if present; it lives outside the repo,
+  so it is never committed).
 
 ## Automatic setup (Debian/Ubuntu, dev containers)
 

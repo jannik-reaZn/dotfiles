@@ -1,5 +1,5 @@
 return {
-  -- TypeScript / Vue tests with Vitest (the lang extras don't include an adapter)
+  -- Run TypeScript / Vue tests with Vitest. The language extras bring no Vitest adapter.
   {
     "nvim-neotest/neotest",
     dependencies = { "marilari88/neotest-vitest" },

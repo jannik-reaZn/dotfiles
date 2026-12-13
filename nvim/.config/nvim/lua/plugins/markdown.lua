@@ -2,27 +2,18 @@ return {
   {
     "MeanderingProgrammer/render-markdown.nvim",
     opts = {
-      heading = {
-        -- No colored bar behind headings; keep the per-level foreground colors.
-        backgrounds = {},
-      },
-      win_options = {
-        -- When the plugin is not rendering (insert mode, by default) show the raw text
-        -- everywhere: no concealed backticks / ** on any line. The plugin resets
-        -- 'conceallevel' to this value on every mode change, so set it here.
-        conceallevel = { default = 0 },
-      },
-      code = {
-        -- No background behind code blocks. A highlight group that does not exist adds
-        -- nothing, so the treesitter syntax colors (keywords, functions) stay visible.
-        -- Linking to Normal instead would override them with the plain text color.
-        highlight = "MarkdownCodeBlockNone",
-        highlight_border = false,
-      },
+      -- Headings: no colored bar behind them (the text colors are set in colorscheme.lua)
+      heading = { backgrounds = {} },
+      -- When the plugin is not rendering (insert mode), show the raw text: no hidden backticks
+      -- or ** on any line. The plugin sets 'conceallevel' itself on every mode change, so the
+      -- value has to be set here, not in options.lua.
+      win_options = { conceallevel = { default = 0 } },
+      -- Code blocks: no background and no colored border lines, only the syntax colors
+      code = { disable_background = true, highlight_border = false },
     },
   },
 
-  -- markdownlint: use our own rules (markdownlint.jsonc), e.g. without MD013 line length.
+  -- markdownlint: use the rules in markdownlint.jsonc (next to init.lua)
   {
     "mfussenegger/nvim-lint",
     optional = true,

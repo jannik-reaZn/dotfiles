@@ -1,55 +1,58 @@
 #!/usr/bin/env bash
-# Adds lualine-style angled separators to the tokyo-night-tmux status bar.
-# Runs after the plugin (see tmux.conf) and wraps the formats it generated.
-# Glyphs (Nerd Font / Powerline): E0B0 right-pointing, E0B2 left-pointing.
-R=$''
-L=$''
-BG="#1A1B26"      # tokyo-night "night" background
-SEG="#2A2F41"     # plugin's active-tab / datetime segment color
-SESSION="#7aa2f7" # session block color
+# Restyles the tokyo-night-tmux status line with angled blocks like the Neovim statusline (lualine).
+# Runs from tmux.conf after the plugin has set its formats, then replaces or edits them.
+
+# Nerd Font glyphs
+R=$''             # block edge pointing right
+L=$''             # block edge pointing left
+L_THIN=$''        # thin separator pointing left
+ICON_TERM=$''
+ICON_SSH=$'\U000f08c0'
+ICON_ZOOM=$'\U000f0293'
+ICON_SESSION=$'\U000f018d'
+ICON_FOLDER=$''
+
+# Tokyo Night "night" colors
+BG="#1A1B26"            # status line background
+SEG="#2A2F41"           # block background, same as the plugin's date/time block
+NUM_BG="#3b4261"        # window number block of inactive windows
+ACCENT="#7aa2f7"        # session block, number block of the active window
+PREFIX_COLOR="#f7768e"  # session block while the prefix key is pressed
+FG="#a9b1d6"; MUTED="#7982a9"; BRIGHT="#c0caf5"; DARK="#15161e"
 
 get() { tmux show -gv "$1"; }
 
-# --- Tabs, catppuccin style: name block + colored number block ----------
-# Inactive: [ icon name ][ n ]   Active: same, with the number block in blue.
-# The pane number is not shown. Zoom adds an icon after the name.
-FG="#a9b1d6"; MUTED="#7982a9"; BRIGHT="#c0caf5"; DARK="#15161e"
-NAME_BG="#2A2F41"; NUM_BG="#3b4261"; ACCENT="#7aa2f7"
-ICON_TERM=$'\uea85'; ICON_SSH=$'\U000f08c0'; ICON_ZOOM=$'\U000f0293'
+# --- Windows: [ icon name ][ number ] -------------------------------------------------------
+# The active window has a bright name and a blue number block. Zoomed windows get an icon.
 icon="#{?#{==:#{pane_current_command},ssh},${ICON_SSH},${ICON_TERM}}"
 zoom="#{?window_zoomed_flag, ${ICON_ZOOM},}"
-
 tmux set -g window-status-format \
-  "#[fg=${NAME_BG},bg=${BG},nobold]${L}#[fg=${MUTED},bg=${NAME_BG}] ${icon} #W${zoom} #[fg=${FG},bg=${NUM_BG}] #I #[fg=${NUM_BG},bg=${BG}]${R}"
+  "#[fg=${SEG},bg=${BG},nobold]${L}#[fg=${MUTED},bg=${SEG}] ${icon} #W${zoom} #[fg=${FG},bg=${NUM_BG}] #I #[fg=${NUM_BG},bg=${BG}]${R}"
 tmux set -g window-status-current-format \
-  "#[fg=${NAME_BG},bg=${BG},nobold]${L}#[fg=${BRIGHT},bg=${NAME_BG},bold] ${icon} #W${zoom} #[fg=${DARK},bg=${ACCENT}] #I #[fg=${ACCENT},bg=${BG},nobold]${R}"
+  "#[fg=${SEG},bg=${BG},nobold]${L}#[fg=${BRIGHT},bg=${SEG},bold] ${icon} #W${zoom} #[fg=${DARK},bg=${ACCENT}] #I #[fg=${ACCENT},bg=${BG},nobold]${R}"
 tmux set -g window-status-separator " "
 
-# --- Session, catppuccin style: icon block + name block ------------------
-# The icon block changes color while the prefix (Ctrl+s) is active.
-PREFIX_COLOR="#f7768e"
-ICON_SESSION=$'\U000f018d'
-tmux set -g status-left-length 40
-# Single-attribute styles inside the conditional: commas would split its branches.
+# --- Session: [ icon ][ name ] --------------------------------------------------------------
+# The icon block turns red while the prefix key is pressed.
+# Only one attribute per #[...] inside #{?...}: a comma would end the branch of the condition.
 tmux set -g status-left \
-  "#[fg=${DARK},bold]#{?client_prefix,#[bg=${PREFIX_COLOR}],#[bg=${ACCENT}]} ${ICON_SESSION} #{?client_prefix,#[fg=${PREFIX_COLOR}],#[fg=${ACCENT}]}#[bg=${NAME_BG}]${R}#[fg=${FG},bg=${NAME_BG},nobold] #S #[fg=${NAME_BG},bg=${BG}]${R} "
+  "#[fg=${DARK},bold]#{?client_prefix,#[bg=${PREFIX_COLOR}],#[bg=${ACCENT}]} ${ICON_SESSION} #{?client_prefix,#[fg=${PREFIX_COLOR}],#[fg=${ACCENT}]}#[bg=${SEG}]${R}#[fg=${FG},bg=${SEG},nobold] #S #[fg=${SEG},bg=${BG}]${R} "
 
-
-# Path widget: drop the "▒" block the plugin prints before the folder icon
-# by replacing its call with the icon plus a relative-to-$HOME path.
+# --- Path: replace the plugin's widget (which prints a "░" block before the folder icon) -----
+# with the icon and the path, $HOME shortened to ~.
 right="$(get status-right)"
-pw='#('"$(dirname "$0")"'/plugins/tokyo-night-tmux/src/path-widget.sh #{q:pane_current_path})'
-if [[ "$right" == *"$pw"* && "$(get @tokyo-night-tmux_show_path)" == 1 ]]; then
-  plain="#[fg=blue,bg=default] #[fg=#a9b1d6,bg=default]#{s|${HOME}|~|:pane_current_path} "
-  tmux set -g status-right "${right/"$pw"/$plain}"
+path_widget='#('"$(dirname "$0")"'/plugins/tokyo-night-tmux/src/path-widget.sh #{q:pane_current_path})'
+if [[ "$right" == *"$path_widget"* && "$(get @tokyo-night-tmux_show_path)" == 1 ]]; then
+  path="#[fg=blue,bg=default]${ICON_FOLDER} #[fg=${FG},bg=default]#{s|${HOME}|~|:pane_current_path} "
+  tmux set -g status-right "${right/"$path_widget"/$path}"
 fi
 
-# Date/time block starts with an arrow
+# --- Date/time: add a left edge, and use the thin separator between date and time ----------
+# (the plugin separates them with "❬"). The widget is the last item of status-right.
 right="$(get status-right)"
-# The widget separates date and time with "❬"; swap it for the left-pointing E0B3.
-dt="#($(dirname "$0")/plugins/tokyo-night-tmux/src/datetime-widget.sh | sed 's/❬//')"
+datetime="#($(dirname "$0")/plugins/tokyo-night-tmux/src/datetime-widget.sh | sed 's/❬/${L_THIN}/')"
 case "$right" in
   *datetime-widget.sh\))
-    tmux set -g status-right "${right%\#(*datetime-widget.sh\)}#[fg=${SEG},bg=${BG}]${L}${dt}"
+    tmux set -g status-right "${right%\#(*datetime-widget.sh\)}#[fg=${SEG},bg=${BG}]${L}${datetime}"
     ;;
 esac

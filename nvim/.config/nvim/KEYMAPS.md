@@ -30,7 +30,7 @@ def func(bla: int):
 | --------------------- | ---------------------------------- |
 | `<leader>w`           | **Save** file                      |
 | `<leader>W` + key     | Window commands (was `<leader>w`): |
-|                       | h/j/k/l move, d close, m zoom      |
+|                       | d close, m zoom, 0-9 go to window  |
 | `jj` (insert)         | Escape                             |
 | `<leader>e` / `<C-b>` | File explorer (on the **right**)   |
 | `<C-w>`               | Close current buffer. Window       |
