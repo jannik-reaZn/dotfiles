@@ -1,5 +1,17 @@
 {
   "theme": {
     "name": "tokyonight-transparent"
+  },
+  "keybinds": {
+    "session.half.page.up": "ctrl+u",
+    "session.half.page.down": "ctrl+d",
+    "session.line.up": "ctrl+k",
+    "session.line.down": "ctrl+j,linefeed",
+    "app.exit": "ctrl+c,<leader>q",
+    "input.delete": "delete,shift+delete",
+    "input.newline": "shift+return,ctrl+return,alt+return",
+    "input.delete.to.line.end": "none",
+    "input.delete.to.line.start": "none",
+    "queued_prompt.undo": "none"
   }
 }

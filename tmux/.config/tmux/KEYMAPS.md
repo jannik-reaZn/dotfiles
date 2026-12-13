@@ -84,6 +84,7 @@ Config: `~/.config/tmux/tmux.conf`. Reload with `<prefix> r`.
 - Typical layout: Neovim in one pane, shell in another (`<prefix> %`), `<prefix> z` to zoom Neovim when you need space.
 - Neovim's own terminal (`<C-/>`) still works inside tmux.
 - **`Ctrl+h/j/k/l` moves between tmux panes and Neovim splits** (vim-tmux-navigator). In a Neovim pane the key goes to Neovim first and only leaves for tmux at the edge of its splits.
+- In an OpenCode pane, `Ctrl+j/k` scroll the session line by line instead of moving between panes.
 - `Ctrl+l` no longer clears the screen in a shell pane inside tmux. Use `<prefix> Ctrl+l` or type `clear`.
 
 ## Tricks

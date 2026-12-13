@@ -47,3 +47,7 @@ vim.keymap.set("n", "<C-h>", "<cmd>TmuxNavigateLeft<CR>", { desc = "Go to left w
 vim.keymap.set("n", "<C-j>", "<cmd>TmuxNavigateDown<CR>", { desc = "Go to lower window/pane" })
 vim.keymap.set("n", "<C-k>", "<cmd>TmuxNavigateUp<CR>", { desc = "Go to upper window/pane" })
 vim.keymap.set("n", "<C-l>", "<cmd>TmuxNavigateRight<CR>", { desc = "Go to right window/pane" })
+
+-- Windows Terminal sends Shift+Enter as Alt+Enter (for new lines in OpenCode);
+-- keep it behaving like Enter here instead of leaving insert mode.
+vim.keymap.set({ "i", "c" }, "<M-CR>", "<CR>", { remap = true, desc = "Enter (Shift+Enter)" })
