@@ -36,6 +36,7 @@ All defaults: `herdr --default-config`. Custom bindings in this repo are marked 
 | ------------------ | ------------------------------------- |
 | `<prefix> %`       | Split side by side **(custom)**       |
 | `<prefix> "`       | Split top / bottom **(custom)**       |
+| `Ctrl+h/j/k/l`     | Move to pane, no prefix **(custom)**  |
 | `<prefix> h/j/k/l` | Move to pane in that direction        |
 | `<prefix> Tab`     | Next pane                             |
 | `<prefix> z`       | Zoom pane / restore                   |
@@ -56,3 +57,5 @@ All defaults: `herdr --default-config`. Custom bindings in this repo are marked 
 | `<prefix> o`       | Open notification target  |
 
 The mouse works for everything: click a pane to focus it, drag borders to resize.
+
+**Neovim:** `Ctrl+h/j/k/l` is taken by herdr in every pane, including Neovim ones (unlike tmux there is no pass-through). Move between Neovim splits with `Ctrl+w h/j/k/l`.
