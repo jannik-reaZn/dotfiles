@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Neovim &amp; tmux cheat sheet</title>
+<title>Neovim, tmux &amp; herdr cheat sheet</title>
 <style>
 @page { size: A4 landscape; margin: 0; }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -11,6 +11,7 @@ body { background: #0f1017; color: #c0caf5; font-family: "Inter", "Segoe UI", sy
 .page:last-child { break-after: auto; }
 .nvim { --accent: #9ece6a; }
 .tmux { --accent: #7aa2f7; }
+.herdr { --accent: #bb9af7; }
 @media screen { .page { margin: 16px auto; border-radius: 10px; } }
 header { display: flex; align-items: baseline; gap: 4mm; border-bottom: 2px solid var(--accent); padding-bottom: 2mm; }
 h1 { color: var(--accent); font-size: 20pt; letter-spacing: -.5px; }
@@ -265,6 +266,61 @@ code { font-family: "Cascadia Mono", Consolas, monospace; }
       <div class="row custom"><span class="k"><kbd class="lead">Prefix</kbd><kbd>Ctrl+l</kbd></span><span class="d">Clear shell screen</span></div>
       <div class="row custom"><span class="k"><kbd>Mouse</kbd></span><span class="d">Click focus, drag resize</span></div>
       <p class="note">Closing the terminal does <b>not</b> kill the session. Put a dev server in its own window, then detach.</p>
+    </section>
+  </div>
+</div>
+</main>
+<main class="page tmux herdr">
+<header><h1>herdr</h1><p><kbd class='lead'>Prefix</kbd> = <kbd>Ctrl+s</kbd> &middot; press it, release, then the next key</p><div class="legend"><span class="chip custom">custom binding</span><span class="chip danger">destructive</span></div></header>
+<div class="grid">
+  <div class="col">
+    <section class="card">
+      <h2>Workspaces</h2>
+      <div class="row "><span class="k"><kbd class="lead">Prefix</kbd><kbd>Shift+n</kbd></span><span class="d">New workspace</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Prefix</kbd><kbd>w</kbd></span><span class="d">Workspace picker</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Prefix</kbd><kbd>g</kbd></span><span class="d">Go to&hellip;</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Prefix</kbd><kbd>Shift+w</kbd></span><span class="d">Rename</span></div>
+      <div class="row danger"><span class="k"><kbd class="lead">Prefix</kbd><kbd>Shift+d</kbd></span><span class="d">Close</span></div>
+    </section>
+    <section class="card">
+      <h2>Tabs</h2>
+      <div class="row "><span class="k"><kbd class="lead">Prefix</kbd><kbd>c</kbd></span><span class="d">New tab</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Prefix</kbd><kbd>1…9</kbd></span><span class="d">Go to tab</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Prefix</kbd><kbd>n</kbd><i>/</i><kbd class="lead">Prefix</kbd><kbd>p</kbd></span><span class="d">Next / previous</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Prefix</kbd><kbd>Shift+t</kbd></span><span class="d">Rename</span></div>
+      <div class="row danger"><span class="k"><kbd class="lead">Prefix</kbd><kbd>Shift+x</kbd></span><span class="d">Close tab</span></div>
+    </section>
+  </div>
+  <div class="col">
+    <section class="card">
+      <h2>Panes</h2>
+      <div class="row custom"><span class="k"><kbd class="lead">Prefix</kbd><kbd>%</kbd></span><span class="d">Split left / right</span></div>
+      <div class="row custom"><span class="k"><kbd class="lead">Prefix</kbd><kbd>&quot;</kbd></span><span class="d">Split top / bottom</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Prefix</kbd><kbd>h/j/k/l</kbd></span><span class="d">Move to pane</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Prefix</kbd><kbd>Tab</kbd></span><span class="d">Next pane</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Prefix</kbd><kbd>z</kbd></span><span class="d">Zoom / restore</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Prefix</kbd><kbd>r</kbd></span><span class="d">Resize mode</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Prefix</kbd><kbd>Shift+p</kbd></span><span class="d">Rename pane</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Prefix</kbd><kbd>e</kbd></span><span class="d">Edit scrollback</span></div>
+      <div class="row danger"><span class="k"><kbd class="lead">Prefix</kbd><kbd>x</kbd></span><span class="d">Close pane</span></div>
+    </section>
+  </div>
+  <div class="col">
+    <section class="card">
+      <h2>Session & config</h2>
+      <div class="row "><span class="k"><kbd class="lead">Prefix</kbd><kbd>q</kbd></span><span class="d">Detach (keeps running)</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Prefix</kbd><kbd>Shift+r</kbd></span><span class="d">Reload config</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Prefix</kbd><kbd>?</kbd></span><span class="d">Help: all keybindings</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Prefix</kbd><kbd>s</kbd></span><span class="d">Settings</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Prefix</kbd><kbd>b</kbd></span><span class="d">Toggle sidebar</span></div>
+      <div class="row "><span class="k"><kbd class="lead">Prefix</kbd><kbd>o</kbd></span><span class="d">Open notification target</span></div>
+      <p class="note">Config: <code>~/.config/herdr/config.toml</code>. Check it with <code>herdr config check</code>.</p>
+    </section>
+    <section class="card">
+      <h2>Good to know</h2>
+      <div class="row custom"><span class="k"><kbd>Ctrl+s</kbd></span><span class="d">Prefix (default is Ctrl+b)</span></div>
+      <div class="row "><span class="k"><kbd>Mouse</kbd></span><span class="d">Click focus, drag resize</span></div>
+      <p class="note">Hierarchy: workspace &rarr; tab &rarr; pane. <b>Tab</b> is the tmux <i>window</i>. Herdr tracks coding agents per pane.</p>
     </section>
   </div>
 </div>

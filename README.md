@@ -17,8 +17,6 @@ opencode/.config/opencode/ -> ~/.config/opencode
 herdr/.config/herdr/ -> ~/.config/herdr
 ```
 
-Cheat sheets: `nvim/.config/nvim/KEYMAPS.md`, `tmux/.config/tmux/KEYMAPS.md`.
-
 ## Not synced (on purpose)
 
 - `~/.zshenv` (not needed for now)

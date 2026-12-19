@@ -15,3 +15,9 @@ opencode/.config/opencode/bun.lock
 
 # tmux plugins, installed by TPM
 tmux/.config/tmux/plugins/
+
+# herdr: state it writes next to config.toml (logs are covered by *.log)
+herdr/.config/herdr/session.json
+herdr/.config/herdr/session-snapshots/
+herdr/.config/herdr/.plugins.lock
+herdr/.config/herdr/*.sock

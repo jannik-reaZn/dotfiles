@@ -13,5 +13,6 @@
     "input.delete.to.line.end": "none",
     "input.delete.to.line.start": "none",
     "queued_prompt.undo": "none"
-  }
+  },
+  "plugins": ["./herdr-opencode"]
 }
