@@ -5,7 +5,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-PACKAGES=(nvim tmux zsh lazygit opencode herdr-core)
+PACKAGES=(nvim tmux zsh lazygit opencode herdr)
 
 SUDO=""
 [ "$(id -u)" -ne 0 ] && SUDO="sudo"

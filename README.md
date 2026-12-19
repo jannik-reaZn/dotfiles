@@ -14,7 +14,7 @@ tmux/.config/tmux/   -> ~/.config/tmux
 zsh/.zshrc           -> ~/.zshrc
 zsh/.p10k.zsh        -> ~/.p10k.zsh
 opencode/.config/opencode/ -> ~/.config/opencode
-herdr-core/.config/herdr-core/ -> ~/.config/herdr-core
+herdr/.config/herdr/ -> ~/.config/herdr
 ```
 
 Cheat sheets: `nvim/.config/nvim/KEYMAPS.md`, `tmux/.config/tmux/KEYMAPS.md`.
@@ -102,15 +102,15 @@ Stow refuses to overwrite existing files. Move away anything that is already the
 ```sh
 mkdir -p ~/old-config
 mv ~/.zshrc ~/.p10k.zsh ~/old-config/ 2>/dev/null
-mv ~/.config/nvim ~/.config/tmux ~/.config/opencode ~/.config/herdr-core ~/old-config/ 2>/dev/null
+mv ~/.config/nvim ~/.config/tmux ~/.config/opencode ~/.config/herdr ~/old-config/ 2>/dev/null
 ```
 
 Preview, then apply:
 
 ```sh
 cd ~/dotfiles
-stow -nv nvim tmux zsh lazygit opencode herdr-core
-stow nvim tmux zsh lazygit opencode herdr-core
+stow -nv nvim tmux zsh lazygit opencode herdr
+stow nvim tmux zsh lazygit opencode herdr
 ```
 
 ### 6. First start
