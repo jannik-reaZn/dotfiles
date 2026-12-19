@@ -37,8 +37,6 @@ def func(bla: int):
 |                       | prefix is now `<leader>W`          |
 | `<C-p>`               | Fuzzy find files                   |
 |                       | (also `<leader><space>`)           |
-| `<S-Tab>`             | Previous buffer (tab);             |
-|                       | next is `<S-l>`                    |
 
 ## Files and search
 
@@ -86,7 +84,6 @@ Open files are buffers, shown as tabs in the bufferline at the top.
 | Keys              | What                        |
 | ----------------- | --------------------------- |
 | `<S-h>` / `<S-l>` | Previous / next buffer      |
-|                   | (`<S-Tab>` also goes back)  |
 | `<leader>,`       | Buffer picker               |
 |                   | (fuzzy-switch open buffers) |
 | `<leader>bd`      | Close the current buffer    |

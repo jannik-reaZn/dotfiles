@@ -28,9 +28,6 @@ vim.keymap.set("n", "<leader>ba", function() Snacks.bufdelete.all() end, { desc 
 -- Ctrl+p finds files, like VS Code (same as <leader><space>)
 vim.keymap.set("n", "<C-p>", function() Snacks.picker.files({ cwd = LazyVim.root() }) end, { desc = "Find files" })
 
--- Shift+Tab goes to the previous buffer (LazyVim: <S-h> previous, <S-l> next)
-vim.keymap.set("n", "<S-Tab>", "<cmd>BufferLineCyclePrev<CR>", { desc = "Previous buffer" })
-
 -- Visual mode: Shift+j / Shift+k move the selected lines down / up, re-indent them and keep the
 -- selection. Replaces visual J (join lines) and K (keyword lookup).
 vim.keymap.set("x", "J", ":m '>+1<CR>gv=gv", { desc = "Move selection down", silent = true })
