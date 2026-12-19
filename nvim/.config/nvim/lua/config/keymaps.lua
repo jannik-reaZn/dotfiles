@@ -25,17 +25,6 @@ for _, lhs in ipairs({ "<C-W><Space>", "<C-W><C-D>", "<C-W>d" }) do
 end
 vim.keymap.set("n", "<leader>ba", function() Snacks.bufdelete.all() end, { desc = "Close all buffers" })
 
--- Ctrl+b toggles the file explorer, like VS Code. Closing it from inside the explorer
--- is configured in lua/plugins/ui.lua.
-vim.keymap.set({ "n", "i" }, "<C-b>", function()
-  local explorer = Snacks.picker.get({ source = "explorer" })[1]
-  if explorer then
-    explorer:close()
-  else
-    Snacks.explorer({ cwd = LazyVim.root() })
-  end
-end, { desc = "Toggle explorer" })
-
 -- Ctrl+p finds files, like VS Code (same as <leader><space>)
 vim.keymap.set("n", "<C-p>", function() Snacks.picker.files({ cwd = LazyVim.root() }) end, { desc = "Find files" })
 

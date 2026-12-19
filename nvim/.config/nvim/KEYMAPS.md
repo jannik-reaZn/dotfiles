@@ -32,7 +32,7 @@ def func(bla: int):
 | `<leader>W` + key     | Window commands (was `<leader>w`): |
 |                       | d close, m zoom, 0-9 go to window  |
 | `jj` (insert)         | Escape                             |
-| `<leader>e` / `<C-b>` | File explorer (on the **right**)   |
+| `<leader>e`           | File explorer (oil, floating)      |
 | `<C-w>`               | Close current buffer. Window       |
 |                       | prefix is now `<leader>W`          |
 | `<C-p>`               | Fuzzy find files                   |
@@ -49,9 +49,35 @@ def func(bla: int):
 | `<leader>fr`                | Recent files              |
 | `<leader>/`                 | Grep in project           |
 | `<leader>sw`                | Grep word under cursor    |
-| `<leader>e`                 | Toggle explorer           |
+| `<leader>e`                 | Oil explorer (root dir)   |
 
-In the explorer: `a` add, `d` delete, `r` rename, `c` copy, `m` move, `?` help.
+### Oil
+
+Oil shows a directory as an editable buffer. Change the lines with normal Vim commands, then
+save with `:w` (or `<leader>w`) and confirm to apply the changes to the filesystem.
+
+- Create: add a new line with the name (end with `/` for a directory).
+- Rename: edit the name (`cw`, `ci"`, …).
+- Delete: delete the line (`dd`).
+- Move: cut the line (`dd`), go to another oil buffer, paste (`p`), save.
+- Copy: yank the line (`yy`), paste (`p`) in the target directory, save.
+
+| Keys    | What                          |
+| ------- | ----------------------------- |
+| `<CR>`  | Open file / enter directory   |
+| `-`     | Go to parent directory        |
+| `<C-s>` | Open in vertical split        |
+| `<C-h>` | Open in horizontal split      |
+| `<C-t>` | Open in new tab               |
+| `<C-p>` | Preview file                  |
+| `<C-l>` | Refresh                       |
+| `_`     | Open cwd                      |
+| `` ` `` | Set cwd to this directory     |
+| `g.`    | Toggle hidden files (shown by default) |
+| `gs`    | Change sort                   |
+| `gx`    | Open with external program    |
+| `g?`    | Help (all keys)               |
+| `<C-c>` | Close oil                     |
 
 ## Buffers
 

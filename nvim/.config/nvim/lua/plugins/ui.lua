@@ -7,17 +7,10 @@ return {
           -- Include dotfiles (e.g. .github/, .env.example) in file search and grep
           files = { hidden = true },
           grep = { hidden = true },
-          explorer = {
-            layout = { layout = { position = "right" } },
-            -- Ctrl+b also closes the explorer while it has focus (instead of scrolling the preview),
-            -- so the toggle in config/keymaps.lua works from inside it too.
-            win = {
-              input = { keys = { ["<C-b>"] = { "close", mode = { "i", "n" } } } },
-              list = { keys = { ["<C-b>"] = "close" } },
-            },
-          },
         },
       },
+      -- The file explorer is oil.nvim (lua/plugins/oil.lua)
+      explorer = { enabled = false },
     },
   },
 
@@ -30,9 +23,14 @@ return {
   {
     "folke/which-key.nvim",
     opts = function(_, opts)
-      opts.spec[1] = vim.tbl_filter(function(item)
-        return item[1] ~= "<leader>w"
-      end, opts.spec[1] or {})
+      -- Remove in place: spec[1] also holds `mode = { "n", "x" }`, which a copying filter would
+      -- turn into a mapping of the key n.
+      local groups = opts.spec[1]
+      for i = #groups, 1, -1 do
+        if groups[i][1] == "<leader>w" then
+          table.remove(groups, i)
+        end
+      end
       table.insert(opts.spec, {
         "<leader>W",
         group = "windows",
